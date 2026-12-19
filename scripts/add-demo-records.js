@@ -1,18 +1,29 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { addDemoData } = require('../demo-data');
 
 const file = path.join(__dirname, '..', 'data', 'db.json');
 if (!fs.existsSync(file)) throw new Error('Start the app once first so data/db.json exists.');
 
 const db = JSON.parse(fs.readFileSync(file, 'utf8'));
-if (db.demoSampleDataVersion >= 1) {
+if (db.demoSampleDataVersion >= 5) {
   console.log('Demo records are already loaded.');
   process.exit(0);
 }
 
-const id = () => crypto.randomUUID().slice(0, 8);
 const today = new Date().toISOString().slice(0, 10);
+if (db.demoSampleDataVersion >= 1) {
+  const backup = file.replace(/\.json$/, `.before-demo-${Date.now()}.json`);
+  fs.copyFileSync(file, backup);
+  addDemoData(db, { today: () => today, id: () => crypto.randomUUID().slice(0, 8) });
+  fs.writeFileSync(file + '.tmp', JSON.stringify(db, null, 1));
+  fs.renameSync(file + '.tmp', file);
+  console.log(`Expanded demo records to version 5. Backup saved to ${path.basename(backup)}.`);
+  process.exit(0);
+}
+
+const id = () => crypto.randomUUID().slice(0, 8);
 const employee = db.users.find(user => user.role === 'employee');
 const driver = db.users.find(user => user.role === 'driver');
 if (!employee || !driver) throw new Error('Demo records need at least one employee and one driver account.');
@@ -61,6 +72,7 @@ db.ledger.push({ id: id(), customerId, type: 'charge', ref: invoiceId, amount: 1
 db.expenses.push({ id: id(), date: today, category: 'Demo', title: 'Demo office supplies', amount: 1250, by: 'Demo data', demo: true });
 db.leaves.push({ id: id(), userId: employee.id, name: employee.name, from: date(start), to: date(end), reason: 'Demo sample leave request', status: 'Pending', demo: true });
 db.demoSampleDataVersion = 1;
+addDemoData(db, { today: () => today, id });
 
 const tmp = file + '.tmp';
 fs.writeFileSync(tmp, JSON.stringify(db, null, 1));

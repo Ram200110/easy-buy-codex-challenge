@@ -1,49 +1,78 @@
-# Build with Codex challenge evidence
+# Build with Codex Challenge: Evidence Record
 
-## Project
+## Project record
 
-- **Title:** Easy Buy - Small Business Operations
-- **Purpose:** Demonstrate a connected workflow for inventory, quotes, billing, customer credit, purchasing, deliveries, and reporting.
-- **Project start evidence:** The existing Git history begins on 2026-12-09. This challenge-specific continuation was requested in this Codex chat on 2026-12-19. The workshop attendance date was not included in the supplied material and must be confirmed in the submission form.
-- **Data boundary:** Sample catalog records are fictional. Local business records, passwords, and SMTP settings stay outside the repository.
-
-## Eight stages
-
-| Stage | Work and evidence |
+| Field | Record |
 | --- | --- |
-| Understand | Inspected the existing Easy Buy application, tests, mail flow, Git history, ignored local data, and release setup. The user reported that customers were not receiving order PDFs. |
-| Plan | Trace recipient selection, SMTP configuration, API result handling, and the user-visible email log; distinguish server acceptance from inbox delivery; add a management-only connection check and regression coverage; document a safe runnable release. |
-| Build | Added SMTP connection verification, recipient acceptance/rejection checks, message ID and server response logging, clearer email-log feedback, environment-provided first-run passwords, Docker setup, and GitHub Actions test automation. |
-| Test | `npm test` passed: 31 tests, 0 failures. New email-route cases cover acceptance, explicit rejection, missing acceptance, management-only diagnostics, and missing SMTP configuration. GitHub Actions runs the suite on pushes and pull requests. |
-| Review | Reviewed server-side role checks, customer-recipient resolution, log escaping, SMTP metadata, secret handling, and the limitations of file-based storage and in-memory sessions. Found legacy demo login text in the development history and replaced the public release with a clean-history copy. |
-| Document | Added project instructions in `AGENTS.md`, setup and troubleshooting in `README.md`, and this evidence record. |
-| Ship | `npm start` and Docker Compose provide runnable releases. A clean-history release repository was created locally with two commits. It has not been pushed to GitHub, and no live hosted service is configured. |
-| Automate | GitHub Actions runs tests on pushes and pull requests. Existing hourly backup automation retains recent local database snapshots; backups are ignored by Git. |
+| Project title | Easy Buy — Small Business Operations Demo |
+| Problem | Small-business operations are spread across stock lists, order approvals, customer credit, delivery notes, expenses, and reports. The demo connects these workflows and improves visibility into invoice PDF email outcomes. |
+| Intended audience | Small retail teams evaluating inventory, sales, billing, khata, purchasing, delivery, staff leave, expenses, and reports in one workflow. |
+| Project scope | Fictional, portfolio-only Node.js/Express app with JSON file storage, browser UI, PDF reports, role-based screens, SMTP invoice sending, local and Docker run instructions, CI, and a read-only Render deployment template. |
+| Challenge work date | 2026-12-19. Workshop attendance date was not included in the supplied information; enter the actual date in the challenge form. |
+| Public source repository | https://github.com/Ram200110/easy-buy-codex-challenge |
+| Live hosting | Render Blueprint is included; deployment requires the owner's Render sign-in and service creation. No public `onrender.com` URL is available yet. |
+| Data boundary | All committed fixture names, contacts, addresses, and transactions are fictional; sample email addresses use the reserved `example.com`/`.example` domains. Local databases, backups, passwords, and SMTP settings are ignored by Git. |
 
-## Project capabilities and models
+## Eight stages: work and evidence
 
-- Codex capabilities used in this project chat: inspect repository files and history; run shell commands; edit source, tests, and documentation; generate a downloadable PDF evidence pack; render and visually inspect PDF output; use browser research and plugin discovery for GitHub capability availability.
-- Model recorded by the Codex thread metadata: **gpt-6-luna**.
-- Reasoning effort recorded by thread metadata: **medium**.
-- Token usage for the chat and individual turns is not exposed by the available thread history API. Exact token totals are therefore unavailable and are not estimated.
-- Conversation coverage: this pack includes the current challenge work and relevant prior Easy Buy project conversations. One earlier conversation reviewed the project and recorded a 26-test passing state and a pushed supplier-page error-handling update; another explained the challenge scoring criteria. Unrelated conversation content is excluded. Full verbatim chat exports, per-message timestamps, and token totals are unavailable from the accessible thread history.
+| Stage | Work completed | Evidence and outcome |
+| --- | --- | --- |
+| Understand | Inspected source, app routes, project history, local data boundaries, release setup, and existing mail flow. Carried forward the reported problem that customers were not receiving order PDFs. Identified that SMTP server acceptance is not proof of inbox delivery. | `features/order-pdf-routes.js`, `README.md`, `AGENTS.md`, original test suite, and Git history. User-facing mail status explicitly distinguishes acceptance from delivery. |
+| Plan | Set criteria: retain role checks; verify SMTP connection without sending customer mail; record accepted/rejected recipients and provider metadata; never commit credentials or real records; produce a runnable project and verifiable challenge evidence. For hosting, plan a fictional read-only demo because the JSON file store and in-memory sessions are not production infrastructure. | This record, `AGENTS.md`, and feature route design. Deployment scope is constrained by `READ_ONLY_DEMO`; persistent storage is not claimed. |
+| Build | Added SMTP connection diagnostics, recipient acceptance checks, message ID/server response logging, clearer PDF email log outcomes, first-run passwords from environment variables, Docker instructions, GitHub Actions, report/order PDF improvements, and the Render Blueprint. Added a server-side read-only API gate for the public demo and display of its demo-only login. Expanded shared fictional data for products, customers, orders, bills, deliveries, khata, staff leave, expenses, suppliers, purchase orders, and audit history. | `server.js`, `demo-data.js`, `scripts/add-demo-records.js`, `public/index.html`, `features/`, `render.yaml`, `.github/workflows/test.yml`, `README.md`. |
+| Test | Earlier implementation run: `npm test` passed 31 tests with 0 failures, including accepted/rejected mail recipients, missing acceptance, management-only diagnostics, and missing SMTP configuration. For this latest seed/deployment edit, `node --check server.js` and `git diff --check` passed; the full test suite was not rerun after the latest edits. | `.github/workflows/test.yml` runs `npm ci` and `npm test` on pushes and pull requests. The latest commit is subject to that CI workflow. No external SMTP send was performed because SMTP credentials were not provided. |
+| Review | Checked server-side role checks, email recipient resolution, output escaping, SMTP status claims, secret exclusions, and the public demo write gate. Confirmed the hosted fixture is invented data and no public deployment is described as production-ready. | Public demo blocks non-read API requests after login; repository excludes `.env`, `data/db.json`, and backups. Render's free filesystem can reset on restart or idle spin-down. |
+| Document | Updated project instructions, local setup, demo data workflow, public demo credentials, deployment steps, limitations, evidence chronology, metrics, and known information gaps. | `README.md`, `AGENTS.md`, this record, and `docs/Easy_Buy_Codex_Evidence_Pack.pdf`. |
+| Ship | Published source, tests, `AGENTS.md`, evidence files, fictional sample data generator, and Git history to the public GitHub repository. Added `render.yaml` for GitHub-connected deployment. The hosted service still needs the owner's Render account connection and first deploy. | Repository: https://github.com/Ram200110/easy-buy-codex-challenge. The latest follow-up extends the published source and project evidence. No live service URL is available yet. |
+| Automate | GitHub Actions runs tests after push and pull request. Render Blueprints can build the linked GitHub branch and redeploy on commits once the owner creates/connects the Render service. Local daily/hourly backups retain recent snapshots but stay outside Git. | `.github/workflows/test.yml`, `render.yaml`, `server.js`, `.gitignore`. |
 
-## Email delivery limitation
+## Fictional demo data snapshot
 
-An SMTP success response proves the receiving mail server accepted the message for processing. It does not prove that the message reached the recipient's inbox. Use the saved message ID and the SMTP provider's delivery, bounce, or suppression logs to investigate later delivery. SMTP credentials are required at runtime and were not supplied, so a real external delivery was not performed or claimed.
+The app starts with fictional examples so its screens have representative data rather than empty states. The same `demo-data.js` helper feeds a fresh install and expands an existing local demo database through `npm run demo:add` (database version 5). Seeded data includes:
 
-## Review items before submission
+- 9 product catalog rows across office, computer, and accessory categories, including one low-stock webcam; quantities and sales are labeled as demo data.
+- 6 sample customers across Bengaluru neighborhoods and 5 suppliers with fake contact details.
+- 7 sample order/quote records (including awaiting approval and in-delivery states), 5 delivery records, and 5 invoice records.
+- Four additional fictional invoices total **₹4,00,020 gross billed activity** (before the original ₹1,770 sample invoice). This is a sample transaction total, not a business valuation or real customer revenue.
+- Customer credit ledger entries include two sample balances: ₹47,200 and ₹1,770; paid sample invoices include balancing payment entries.
+- 5 example expenses including the original sample entry, with category and date; four leave requests span pending, approved, and rejected states.
+- 2 purchase orders (received and ordered), 3 suppliers, and 4 illustrative audit events.
+- Email log is intentionally empty until an operator configures SMTP and actually sends a PDF. No email delivery is fabricated.
 
-- Confirm the workshop attendance date and fill it in the submission form.
-- Publish the clean-history release repository as a new public GitHub repository and record its URL. It contains source, tests, `AGENTS.md`, and two commits. The original development history has legacy demo password strings and must not be published as-is.
-- Add the public repository URL and, if a hosted service is deployed, its live URL. This project currently provides local and Docker runnable instructions.
-- The final `npm test` run passed all 31 tests with 0 failures.
+All records are marked or named as demo data. Phone fields use visibly fake `DEMO-*` tokens; sample email addresses use reserved examples and cannot receive mail. Never use these fixtures as customer records.
+
+The public Render demo credentials are intentionally public: `ceo`, `manager`, `employee`, or `driver`; password `easybuy-demo`. The hosted instance is read-only and all four roles share the demo password. Do not reuse this password. The Render free plan can discard local file changes after a restart or idle spin-down, so demo data may be reseeded on restart.
+
+## Capabilities, model, effort, and usage evidence
+
+| Requested evidence | Available record |
+| --- | --- |
+| Codex capabilities used | Repository/file/history inspection; PowerShell/Node/Git commands; code and documentation edits; test-suite execution on the earlier feature implementation; PDF evidence generation/review; browser-based app and hosting dashboard inspection; web research for current Render deployment and free-storage behavior. |
+| Model | The prior thread metadata recorded `gpt-6-luna`. Exact underlying model identifiers for every response are not exposed in this evidence source. |
+| Reasoning effort | Prior thread metadata recorded `medium`; per-turn effort changes are not available. |
+| Token totals | Exact input/output tokens per turn and total are not available from the accessible conversation history. No estimates are substituted. |
+| Time per response | The accessible history does not provide complete per-message timestamps or durations. Date-level milestones below are the finest verifiable chronology; no response timings are invented. |
+| Chat transcript | A full export of every message and response is unavailable. This pack records the project-relevant work and known milestones, not a fabricated verbatim transcript. Unrelated chats and local private data are excluded. |
+| External email delivery | Not performed. SMTP configuration/credentials were not supplied. The app supports diagnostics and records provider responses after a real send. |
 
 ## Evidence chronology
 
-- 2026-12-09: earliest project commit in local Git history.
-- 2026-12-16: latest existing project commit observed before this continuation.
-- 2026-12-19: project submission requirements and missing customer email delivery reported; mail flow inspected and improved in the active Codex chat. The complete local test suite passed (31/31). A clean-history release copy was created and committed locally in two commits; it is not published.
-- Earlier Easy Buy conversation: project review and supplier-page error handling; 26 tests passed and an update was pushed to the existing private remote. The legacy remote history is excluded from the clean public release because it contains demo credentials.
-- Earlier challenge-scoring conversation: the scoring categories were summarized as lifecycle coverage, Codex use, reasoning/effort, working result/quality, and problem/originality.
-- Codex chat model and effort metadata are stated above. Per-turn token accounting is unavailable.
+| Date | Evidence |
+| --- | --- |
+| 2026-12-09 | Earliest project commit date observed in the local history. |
+| 2026-12-16 | Latest pre-challenge project change date observed in the prior review. |
+| 2026-12-19 | Challenge submission requirements and email-delivery issue discussed. Existing mail flow and tests inspected; feature changes were made and the recorded 31-test suite passed. Clean public release repository was prepared and published. |
+| 2026-12-19 | Ran local demo seeder and confirmed the app launched at `http://localhost:3000`. Added a Render Blueprint, read-only demo authentication and write gate, and README deployment/login instructions. |
+| 2026-12-19 | Expanded fictional seed data across operation screens; created this complete lifecycle record and refreshed the downloadable evidence pack. |
+
+## Reproduction and next steps
+
+1. Clone `https://github.com/Ram200110/easy-buy-codex-challenge.git` and install Node.js 20 or newer.
+2. For local development, set four distinct `SEED_CEO_PASSWORD`, `SEED_MANAGER_PASSWORD`, `SEED_EMPLOYEE_PASSWORD`, and `SEED_DRIVER_PASSWORD` values and run `npm start`.
+3. To deploy the read-only portfolio preview, sign in to Render, create a Blueprint, connect the GitHub repository, and deploy `easy-buy-public-demo` from `render.yaml`. Copy the generated `https://…onrender.com` address into the submission form after deploy is live.
+4. Confirm the workshop attendance date with the project owner before completing the challenge form. The attendance date was not provided in the request.
+5. If a real recipient email test is needed, configure approved SMTP secrets in the host dashboard, send a test only to an authorized address, and verify provider delivery/bounce records. SMTP acceptance alone is not inbox proof.
+
+## Sources in the repository
+
+`AGENTS.md`; `README.md`; `server.js`; `demo-data.js`; `scripts/add-demo-records.js`; `features/order-pdf-routes.js`; `features/pdf-template.js`; `.github/workflows/test.yml`; `render.yaml`; `package.json`; `docs/order-flow.svg`; and this record.

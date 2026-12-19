@@ -63,7 +63,9 @@ Standalone items can be sold separately. A template is a main sellable product a
 
 On first start, Easy Buy creates `data/db.json` with demo accounts and starter products. The local file is ignored by Git so customer and employee records are not pushed with the source.
 
-To add a labeled sample sale, unpaid khata balance, pending quote, expense, and leave request to an existing local database, run `npm run demo:add`. This runs once per database and saves a backup before changing local records. Sample records are not committed to Git.
+Fresh installations include a connected fictional dataset: sample orders, invoices, products, customers, customer credit, deliveries, leave, expenses, suppliers, purchase orders, and audit events. The four additional fictional invoices represent INR 400,020 in gross billed activity (not a business valuation or real revenue). The demo email log stays empty until someone configures SMTP and actually sends a PDF.
+
+To upgrade an existing local database with the fuller labeled sample workflow, run `npm run demo:add` after starting the app once. It saves a backup before changing local records and upgrades only the demo fixtures. Runtime database records and backups are not committed to Git; the reusable fictional fixture generator is committed.
 
 The first start refuses to seed accounts if any password is missing. The four values are hashed before storage. Initial passwords are only used when creating a new local database; they do not reset accounts in an existing database.
 
@@ -71,7 +73,7 @@ The first start refuses to seed accounts if any password is missing. The four va
 
 This repository includes a Render Blueprint in `render.yaml`. To publish it, sign in to [Render](https://dashboard.render.com/), select **New → Blueprint**, connect `Ram200110/easy-buy-codex-challenge`, and deploy the `easy-buy-public-demo` service. Render builds from GitHub and deploys future commits automatically. When the first deploy finishes, copy the service's `https://…onrender.com` address as the live project URL.
 
-The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. All four demo roles use username `ceo`, `manager`, `employee`, or `driver` and password `easybuy-demo`. The `READ_ONLY_DEMO` server gate rejects API changes. Never turn it off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store.
+The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. All four demo roles use username `ceo`, `manager`, `employee`, or `driver` and password `easybuy-demo`. The `READ_ONLY_DEMO` server gate rejects API changes. Never turn it off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store. Demo contact identifiers are visibly fake tokens and email domains are reserved examples.
 
 For local development, leave `READ_ONLY_DEMO` unset and use four distinct passwords as described above. The hosted demo credentials are intentionally public and must never be reused anywhere else.
 
