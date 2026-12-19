@@ -4,6 +4,21 @@ Easy Buy is a role-based operations app for managing products, inventory, custom
 
 Easy Buy is a portfolio demonstration project. It uses fictional starter catalog data. Local account passwords, SMTP credentials, and `data/db.json` business records are provided locally and excluded from Git.
 
+## Live demo login
+
+**Live app:** [https://easy-buy-public-demo.onrender.com](https://easy-buy-public-demo.onrender.com)
+
+Use any one of these usernames. The shared password is `easybuy-demo` for every account.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| CEO | `ceo` | `easybuy-demo` |
+| Manager | `manager` | `easybuy-demo` |
+| Employee | `employee` | `easybuy-demo` |
+| Driver | `driver` | `easybuy-demo` |
+
+This is a public, read-only demo with fictional data. Do not reuse this password.
+
 ## Project flow
 
 ![Easy Buy order and delivery workflow](docs/order-flow.svg)
@@ -71,9 +86,9 @@ The first start refuses to seed accounts if any password is missing. The four va
 
 ### Public portfolio demo on Render
 
-This repository includes a Render Blueprint in `render.yaml`. To publish it, sign in to [Render](https://dashboard.render.com/), select **New → Blueprint**, connect `Ram200110/easy-buy-codex-challenge`, and deploy the `easy-buy-public-demo` service. Render builds from GitHub and deploys future commits automatically. When the first deploy finishes, copy the service's `https://…onrender.com` address as the live project URL.
+This repository includes a Render Blueprint in `render.yaml`. The deployed service is [easy-buy-public-demo.onrender.com](https://easy-buy-public-demo.onrender.com). To create your own instance, sign in to [Render](https://dashboard.render.com/), select **New → Blueprint**, connect `Ram200110/easy-buy-codex-challenge`, and deploy the `easy-buy-public-demo` service. For a public repository URL connection, use Render's Blueprint sync or manual deploy after pushing updates; automatic deploys require connecting the GitHub provider.
 
-The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. All four demo roles use username `ceo`, `manager`, `employee`, or `driver` and password `easybuy-demo`. The `READ_ONLY_DEMO` server gate rejects API changes. Never turn it off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store. Demo contact identifiers are visibly fake tokens and email domains are reserved examples.
+The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. The login screen lists all four demo usernames and the shared password. The `READ_ONLY_DEMO` server gate rejects API changes. Never turn it off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store. Demo contact identifiers are visibly fake tokens and email domains are reserved examples.
 
 For local development, leave `READ_ONLY_DEMO` unset and use four distinct passwords as described above. The hosted demo credentials are intentionally public and must never be reused anywhere else.
 

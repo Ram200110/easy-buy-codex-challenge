@@ -62,7 +62,9 @@ const app = express(), sessions = new Map();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/api/demo-info', (q, s) => s.json({ readOnlyDemo: READ_ONLY_DEMO, username: READ_ONLY_DEMO ? 'ceo' : undefined, password: READ_ONLY_DEMO ? (process.env.DEMO_PASSWORD || 'easybuy-demo') : undefined }));
+app.get('/api/demo-info', (q, s) => s.json({ readOnlyDemo: READ_ONLY_DEMO,
+  usernames: READ_ONLY_DEMO ? ['ceo', 'manager', 'employee', 'driver'] : undefined,
+  password: READ_ONLY_DEMO ? (process.env.DEMO_PASSWORD || 'easybuy-demo') : undefined }));
 app.post('/api/login', (q, s) => {
   const x = db.users.find(v => v.username === q.body.username && v.pass === hash(q.body.password || ''));
   if (!x) return s.status(401).json({ error: 'Wrong username or password' });

@@ -8,9 +8,9 @@
 | Problem | Small-business operations are spread across stock lists, order approvals, customer credit, delivery notes, expenses, and reports. The demo connects these workflows and improves visibility into invoice PDF email outcomes. |
 | Intended audience | Small retail teams evaluating inventory, sales, billing, khata, purchasing, delivery, staff leave, expenses, and reports in one workflow. |
 | Project scope | Fictional, portfolio-only Node.js/Express app with JSON file storage, browser UI, PDF reports, role-based screens, SMTP invoice sending, local and Docker run instructions, CI, and a read-only Render deployment template. |
-| Challenge work date | 2026-12-19. Workshop attendance date was not included in the supplied information; enter the actual date in the challenge form. |
+| Challenge work date | 2026-12-19. The existing challenge response records workshop attendance on 2026-12-05. |
 | Public source repository | https://github.com/Ram200110/easy-buy-codex-challenge |
-| Live hosting | Render Blueprint is included; deployment requires the owner's Render sign-in and service creation. No public `onrender.com` URL is available yet. |
+| Live hosting | https://easy-buy-public-demo.onrender.com — Render free web service, read-only fictional demo. |
 | Data boundary | All committed fixture names, contacts, addresses, and transactions are fictional; sample email addresses use the reserved `example.com`/`.example` domains. Local databases, backups, passwords, and SMTP settings are ignored by Git. |
 
 ## Eight stages: work and evidence
@@ -23,8 +23,8 @@
 | Test | Earlier implementation run: `npm test` passed 31 tests with 0 failures, including accepted/rejected mail recipients, missing acceptance, management-only diagnostics, and missing SMTP configuration. For this latest seed/deployment edit, `node --check server.js` and `git diff --check` passed; the full test suite was not rerun after the latest edits. | `.github/workflows/test.yml` runs `npm ci` and `npm test` on pushes and pull requests. The latest commit is subject to that CI workflow. No external SMTP send was performed because SMTP credentials were not provided. |
 | Review | Checked server-side role checks, email recipient resolution, output escaping, SMTP status claims, secret exclusions, and the public demo write gate. Confirmed the hosted fixture is invented data and no public deployment is described as production-ready. | Public demo blocks non-read API requests after login; repository excludes `.env`, `data/db.json`, and backups. Render's free filesystem can reset on restart or idle spin-down. |
 | Document | Updated project instructions, local setup, demo data workflow, public demo credentials, deployment steps, limitations, evidence chronology, metrics, and known information gaps. | `README.md`, `AGENTS.md`, this record, and `docs/Easy_Buy_Codex_Evidence_Pack.pdf`. |
-| Ship | Published source, tests, `AGENTS.md`, evidence files, fictional sample data generator, and Git history to the public GitHub repository. Added `render.yaml` for GitHub-connected deployment. The hosted service still needs the owner's Render account connection and first deploy. | Repository: https://github.com/Ram200110/easy-buy-codex-challenge. The latest follow-up extends the published source and project evidence. No live service URL is available yet. |
-| Automate | GitHub Actions runs tests after push and pull request. Render Blueprints can build the linked GitHub branch and redeploy on commits once the owner creates/connects the Render service. Local daily/hourly backups retain recent snapshots but stay outside Git. | `.github/workflows/test.yml`, `render.yaml`, `server.js`, `.gitignore`. |
+| Ship | Published source, tests, `AGENTS.md`, evidence files, fictional sample data generator, and Git history to the public GitHub repository. Deployed the read-only demo on Render and edited the challenge response to include its live URL. | Repository: https://github.com/Ram200110/easy-buy-codex-challenge. Live app: https://easy-buy-public-demo.onrender.com. The response confirmation page reported successful resubmission. |
+| Automate | GitHub Actions runs tests after push and pull request. Render Blueprint defines the web service. Since this instance was connected using a public repository URL, future commits need a Blueprint sync/manual deploy unless GitHub provider integration is connected. Local daily/hourly backups retain recent snapshots but stay outside Git. | `.github/workflows/test.yml`, `render.yaml`, `server.js`, `.gitignore`. |
 
 ## Fictional demo data snapshot
 
@@ -64,14 +64,16 @@ The public Render demo credentials are intentionally public: `ceo`, `manager`, `
 | 2026-12-19 | Challenge submission requirements and email-delivery issue discussed. Existing mail flow and tests inspected; feature changes were made and the recorded 31-test suite passed. Clean public release repository was prepared and published. |
 | 2026-12-19 | Ran local demo seeder and confirmed the app launched at `http://localhost:3000`. Added a Render Blueprint, read-only demo authentication and write gate, and README deployment/login instructions. |
 | 2026-12-19 | Expanded fictional seed data across operation screens; created this complete lifecycle record and refreshed the downloadable evidence pack. |
+| 2026-12-19 | Deployed `https://easy-buy-public-demo.onrender.com`, confirmed the live read-only login and dashboard data, and edited the existing challenge form response to replace the runnable-release link with the live URL. The form confirmed successful resubmission. |
 
 ## Reproduction and next steps
 
 1. Clone `https://github.com/Ram200110/easy-buy-codex-challenge.git` and install Node.js 20 or newer.
 2. For local development, set four distinct `SEED_CEO_PASSWORD`, `SEED_MANAGER_PASSWORD`, `SEED_EMPLOYEE_PASSWORD`, and `SEED_DRIVER_PASSWORD` values and run `npm start`.
-3. To deploy the read-only portfolio preview, sign in to Render, create a Blueprint, connect the GitHub repository, and deploy `easy-buy-public-demo` from `render.yaml`. Copy the generated `https://…onrender.com` address into the submission form after deploy is live.
-4. Confirm the workshop attendance date with the project owner before completing the challenge form. The attendance date was not provided in the request.
-5. If a real recipient email test is needed, configure approved SMTP secrets in the host dashboard, send a test only to an authorized address, and verify provider delivery/bounce records. SMTP acceptance alone is not inbox proof.
+3. Open the live read-only preview at https://easy-buy-public-demo.onrender.com. Public demo usernames are `ceo`, `manager`, `employee`, and `driver`; the shared password is `easybuy-demo`.
+4. To create another hosted instance, sign in to Render, create a Blueprint from the public GitHub repository, and deploy `easy-buy-public-demo` from `render.yaml`. Copy its generated `https://…onrender.com` address into the challenge form.
+5. The existing challenge form response was edited and resubmitted with the live URL; Google Forms confirmed receipt. Its workshop date is 2026-12-05; verify it only if that recorded date is incorrect.
+6. If a real recipient email test is needed, configure approved SMTP secrets in the host dashboard, send a test only to an authorized address, and verify provider delivery/bounce records. SMTP acceptance alone is not inbox proof.
 
 ## Sources in the repository
 
