@@ -1,0 +1,22 @@
+services:
+  easy-buy:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      SEED_CEO_PASSWORD: ${SEED_CEO_PASSWORD:?Set a unique initial CEO password in your local environment}
+      SEED_MANAGER_PASSWORD: ${SEED_MANAGER_PASSWORD:?Set a unique initial manager password in your local environment}
+      SEED_EMPLOYEE_PASSWORD: ${SEED_EMPLOYEE_PASSWORD:?Set a unique initial employee password in your local environment}
+      SEED_DRIVER_PASSWORD: ${SEED_DRIVER_PASSWORD:?Set a unique initial driver password in your local environment}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    volumes:
+      - easy-buy-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  easy-buy-data:
