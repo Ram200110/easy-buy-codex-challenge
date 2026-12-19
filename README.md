@@ -8,7 +8,7 @@ Easy Buy is a portfolio demonstration project. It uses fictional starter catalog
 
 **Live app:** [https://easy-buy-public-demo.onrender.com](https://easy-buy-public-demo.onrender.com)
 
-Select **Open read-only demo** on the login page. No account or password is needed. It opens a fictional sample workspace; changes are disabled on the server.
+Select **View as CEO**, **View as Manager**, **View as Employee**, or **View as Driver** on the login page. No account or password is needed. Each choice opens that role's fictional sample workspace; changes are disabled on the server.
 
 ## Project flow
 
@@ -79,9 +79,9 @@ The first start refuses to seed accounts if any password is missing. The four va
 
 This repository includes a Render Blueprint in `render.yaml`. The deployed service is [easy-buy-public-demo.onrender.com](https://easy-buy-public-demo.onrender.com). To create your own instance, sign in to [Render](https://dashboard.render.com/), select **New → Blueprint**, connect `Ram200110/easy-buy-codex-challenge`, and deploy the `easy-buy-public-demo` service. For a public repository URL connection, use Render's Blueprint sync or manual deploy after pushing updates; automatic deploys require connecting the GitHub provider.
 
-The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. Select **Open read-only demo** to browse without a username or password. The server issues a limited public viewer session, disables password login, and rejects API changes. Never turn `READ_ONLY_DEMO` off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store. Demo contact identifiers are visibly fake tokens and email domains are reserved examples.
+The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. Choose a CEO, manager, employee, or driver view without a username or password. The server issues a role-scoped viewer session, disables password login, and rejects API changes. Never turn `READ_ONLY_DEMO` off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store. Demo contact identifiers are visibly fake tokens and email domains are reserved examples.
 
-For local development, leave `READ_ONLY_DEMO` unset and use four distinct passwords as described above. Public access is available only through the read-only viewer path; there are no published demo passwords.
+For local development, leave `READ_ONLY_DEMO` unset and use four distinct passwords as described above. Public access is available through separate password-free role views; there are no published demo passwords.
 
 ### Docker Compose
 
