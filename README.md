@@ -8,9 +8,9 @@ Easy Buy is a portfolio demonstration project. It uses fictional starter catalog
 
 **Live app:** [https://easy-buy-public-demo.onrender.com](https://easy-buy-public-demo.onrender.com)
 
-Use any one of these usernames. The shared password is `easybuy-demo` for every account.
+Use the login and password shown for the account you want to open:
 
-| Role | Username | Password |
+| Role | Login (username) | Password |
 | --- | --- | --- |
 | CEO | `ceo` | `easybuy-demo` |
 | Manager | `manager` | `easybuy-demo` |
