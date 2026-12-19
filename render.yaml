@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: easy-buy-public-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: READ_ONLY_DEMO
+        value: "true"
+      - key: DEMO_PASSWORD
+        value: easybuy-demo

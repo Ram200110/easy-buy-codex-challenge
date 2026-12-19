@@ -3,6 +3,7 @@ const express = require('express'), fs = require('fs'), path = require('path'), 
 const { sendReportPdf, money } = require('./features/pdf-template');
 const CFG = require('./config');
 const FILE = path.join(__dirname, 'data', 'db.json');
+const READ_ONLY_DEMO = process.env.READ_ONLY_DEMO === 'true';
 const hash = p => crypto.createHash('sha256').update(p).digest('hex');
 const uid = () => crypto.randomUUID().slice(0, 8);
 const r2 = n => Math.round(n * 100) / 100;
@@ -10,11 +11,12 @@ const today = () => new Date().toISOString().slice(0, 10);
 let db;
 
 function seed() {
+  const demoPassword = process.env.DEMO_PASSWORD || 'easybuy-demo';
   const seedPasswords = {
-    ceo: process.env.SEED_CEO_PASSWORD,
-    manager: process.env.SEED_MANAGER_PASSWORD,
-    employee: process.env.SEED_EMPLOYEE_PASSWORD,
-    driver: process.env.SEED_DRIVER_PASSWORD
+    ceo: READ_ONLY_DEMO ? demoPassword : process.env.SEED_CEO_PASSWORD,
+    manager: READ_ONLY_DEMO ? demoPassword : process.env.SEED_MANAGER_PASSWORD,
+    employee: READ_ONLY_DEMO ? demoPassword : process.env.SEED_EMPLOYEE_PASSWORD,
+    driver: READ_ONLY_DEMO ? demoPassword : process.env.SEED_DRIVER_PASSWORD
   };
   const missing = Object.entries(seedPasswords).filter(([, value]) => !value).map(([role]) => `SEED_${role.toUpperCase()}_PASSWORD`);
   if (missing.length) throw new Error(`Set initial account passwords before first startup: ${missing.join(', ')}`);
@@ -26,8 +28,20 @@ function seed() {
     employees: users.map(x => ({ id: uid(), userId: x.id, name: x.name, role: x.role, dept: x.role === 'driver' ? 'Logistics' : 'Operations', phone: '', salary: 0, joined: today() })),
     products: [
       { id: uid(), sku: 'CH-100', name: 'Office Chair', description: 'Ergonomic chair', price: 4500, stock: 40, reorder: 10, sold: 0 },
-      { id: uid(), sku: 'DK-200', name: 'Standing Desk', description: 'Height adjustable', price: 12000, stock: 15, reorder: 5, sold: 0 }],
-    leaves: [], deliveries: [], bills: [], expenses: []
+      { id: uid(), sku: 'DK-200', name: 'Standing Desk', description: 'Height adjustable', price: 12000, stock: 15, reorder: 5, sold: 0 },
+      { id: 'demo-product', sku: 'DEMO-MOU-01', name: 'Demo USB Mouse', description: 'Fictional sample item', price: 1500, stock: 9, reorder: 2, sold: 1, reserved: 0, hsn: '847160', gstRate: 18, demo: true }],
+    customers: [{ id: 'demo-customer', name: 'Demo Credit Customer', phone: '9990000001', email: '', address: 'Demo address', creditLimit: 10000, balance: 1770, demo: true }],
+    quotes: [{ id: 'DEMO-Q-001', customer: 'Demo Credit Customer', phone: '9990000001', email: '', address: 'Demo address', notes: 'Sample unpaid customer credit sale', customerId: 'demo-customer',
+      items: [{ sku: 'DEMO-MOU-01', name: 'Demo USB Mouse', qty: 1, price: 1500, amount: 1500, gstRate: 18, components: [{ sku: 'DEMO-MOU-01', qty: 1 }] }], subtotal: 1500, discount: 0, coupon: '', shipping: 0, taxable: 1500, cgst: 135, sgst: 135, gst: 270, total: 1770,
+      status: 'With Delivery', payMethod: 'Khata', paidOn: today(), created: today(), createdBy: 'Demo data', createdById: users[2].id, history: [{ status: 'With Delivery', by: 'Demo data', at: new Date().toISOString() }], reserved: false, deliveryId: 'DEMO-D-001', confirmCode: '4837', demo: true },
+      { id: 'DEMO-Q-002', customer: 'Demo Credit Customer', phone: '9990000001', email: '', address: 'Demo address', notes: 'Sample quote awaiting approval', customerId: 'demo-customer',
+        items: [{ sku: 'DEMO-MOU-01', name: 'Demo USB Mouse', qty: 1, price: 1500, amount: 1500, gstRate: 18, components: [{ sku: 'DEMO-MOU-01', qty: 1 }] }], subtotal: 1500, discount: 0, coupon: '', shipping: 0, taxable: 1500, cgst: 135, sgst: 135, gst: 270, total: 1770,
+        status: 'Pending Approval', payMethod: '', paidOn: '', created: today(), createdBy: users[2].name, createdById: users[2].id, history: [{ status: 'Pending Approval', by: users[2].name, at: new Date().toISOString() }], reserved: false, deliveryId: '', confirmCode: '', demo: true }],
+    deliveries: [{ id: 'DEMO-D-001', customer: 'Demo Credit Customer', address: 'Demo address', driverId: users[3].id, items: [{ sku: 'DEMO-MOU-01', name: 'Demo USB Mouse', qty: 1, price: 1500, amount: 1500, gstRate: 18, components: [{ sku: 'DEMO-MOU-01', qty: 1 }] }], status: 'Packed', location: 'Warehouse', created: today(), quoteId: 'DEMO-Q-001', confirmCode: '4837', track: [{ status: 'Packed', location: 'Warehouse', at: new Date().toISOString() }], demo: true }],
+    bills: [{ id: 'DEMO-INV-001', deliveryId: 'DEMO-D-001', quoteId: 'DEMO-Q-001', customer: 'Demo Credit Customer', date: today(), items: [{ sku: 'DEMO-MOU-01', name: 'Demo USB Mouse', qty: 1, price: 1500, amount: 1500, gstRate: 18, components: [{ sku: 'DEMO-MOU-01', qty: 1 }] }], subtotal: 1500, discount: 0, coupon: '', shipping: 0, taxable: 1500, cgst: 135, sgst: 135, gst: 270, total: 1770, payMethod: 'Khata', demo: true }],
+    ledger: [{ id: 'demo-ledger', customerId: 'demo-customer', type: 'charge', ref: 'DEMO-INV-001', amount: 1770, date: today(), demo: true }],
+    leaves: [{ id: 'demo-leave', userId: users[2].id, name: users[2].name, from: today(), to: today(), reason: 'Demo sample leave request', status: 'Pending', demo: true }],
+    expenses: [{ id: 'demo-expense', date: today(), category: 'Demo', title: 'Demo office supplies', amount: 1250, by: 'Demo data', demo: true }]
   };
 }
 const save = () => { fs.writeFileSync(FILE + '.tmp', JSON.stringify(db, null, 1)); fs.renameSync(FILE + '.tmp', FILE); };
@@ -35,10 +49,13 @@ fs.mkdirSync(path.dirname(FILE), { recursive: true });
 if (fs.existsSync(FILE)) db = JSON.parse(fs.readFileSync(FILE)); else { db = seed(); save(); }
 
 db.quotes = db.quotes || [];
+db.audit = db.audit || [];
+db.emailLog = db.emailLog || [];
 const app = express(), sessions = new Map();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/api/demo-info', (q, s) => s.json({ readOnlyDemo: READ_ONLY_DEMO, username: READ_ONLY_DEMO ? 'ceo' : undefined, password: READ_ONLY_DEMO ? (process.env.DEMO_PASSWORD || 'easybuy-demo') : undefined }));
 app.post('/api/login', (q, s) => {
   const x = db.users.find(v => v.username === q.body.username && v.pass === hash(q.body.password || ''));
   if (!x) return s.status(401).json({ error: 'Wrong username or password' });
@@ -48,6 +65,7 @@ app.post('/api/login', (q, s) => {
 app.use('/api', (q, s, n) => {
   const x = db.users.find(v => v.id === sessions.get(q.headers.authorization));
   if (!x) return s.status(401).json({ error: 'Login required' });
+  if (READ_ONLY_DEMO && !['GET', 'HEAD', 'OPTIONS'].includes(q.method)) return s.status(403).json({ error: 'This public demo is read-only.' });
   q.user = x; n();
 });
 app.use('/api', (q, s, n) => { // audit trail: every successful change is logged (no request bodies, so no passwords)

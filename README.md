@@ -67,6 +67,14 @@ To add a labeled sample sale, unpaid khata balance, pending quote, expense, and 
 
 The first start refuses to seed accounts if any password is missing. The four values are hashed before storage. Initial passwords are only used when creating a new local database; they do not reset accounts in an existing database.
 
+### Public portfolio demo on Render
+
+This repository includes a Render Blueprint in `render.yaml`. To publish it, sign in to [Render](https://dashboard.render.com/), select **New → Blueprint**, connect `Ram200110/easy-buy-codex-challenge`, and deploy the `easy-buy-public-demo` service. Render builds from GitHub and deploys future commits automatically. When the first deploy finishes, copy the service's `https://…onrender.com` address as the live project URL.
+
+The hosted instance is intentionally a **read-only fictional demo**. Its initial sample catalog, sale, customer, quote, delivery, expense, and leave data are created from source code when the service starts with an empty database. All four demo roles use username `ceo`, `manager`, `employee`, or `driver` and password `easybuy-demo`. The `READ_ONLY_DEMO` server gate rejects API changes. Never turn it off on a public instance or add real business data. Render's free service has an ephemeral filesystem and may reset its sample data after a restart or idle spin-down; this is a portfolio preview, not a data store.
+
+For local development, leave `READ_ONLY_DEMO` unset and use four distinct passwords as described above. The hosted demo credentials are intentionally public and must never be reused anywhere else.
+
 ### Docker Compose
 
 Copy `.env.example` to `.env`, set four unique initial passwords, then run `docker compose up --build`. Open [http://localhost:3000](http://localhost:3000). The named Docker volume keeps the demo database across container restarts. The `.env` file is ignored by Git. Set SMTP values there only when configuring email.

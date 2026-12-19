@@ -50,6 +50,7 @@ form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}form
 <script>
 let T=localStorage.getItem('t')||'',U=JSON.parse(localStorage.getItem('u')||'null');
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/demo-info').then(r=>r.json()).then(info=>{if(info.readOnlyDemo) $('.demo-hint').textContent=`Public read-only demo login: ${info.username} / ${info.password}. Sample data only; edits are disabled.`}).catch(()=>{});
 let theme=localStorage.getItem('theme')||'light';
 function setTheme(next){theme=next;document.body.dataset.theme=theme;localStorage.setItem('theme',theme);const dark=theme==='dark';$('#themeToggle').textContent=dark?'☀ Light':'☾ Dark';$('#themeToggle').setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);$('meta[name="theme-color"]').content=dark?'#111111':'#f28c28'}
 setTheme(theme);$('#themeToggle').onclick=()=>setTheme(theme==='dark'?'light':'dark');
