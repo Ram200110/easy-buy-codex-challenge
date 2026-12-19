@@ -3,6 +3,8 @@ const express = require('express'), fs = require('fs'), path = require('path'), 
 const { sendReportPdf, money } = require('./features/pdf-template');
 const CFG = require('./config');
 const { addDemoData } = require('./demo-data');
+const registerDemoAccess = require('./features/demo-access');
+const createReadOnlyGate = require('./features/read-only-gate');
 const FILE = path.join(__dirname, 'data', 'db.json');
 const READ_ONLY_DEMO = process.env.READ_ONLY_DEMO === 'true';
 const hash = p => crypto.createHash('sha256').update(p).digest('hex');
@@ -12,13 +14,11 @@ const today = () => new Date().toISOString().slice(0, 10);
 let db;
 
 function seed() {
-  const demoPassword = process.env.DEMO_PASSWORD || 'easybuy-demo';
-  const seedPasswords = {
-    ceo: READ_ONLY_DEMO ? demoPassword : process.env.SEED_CEO_PASSWORD,
-    manager: READ_ONLY_DEMO ? demoPassword : process.env.SEED_MANAGER_PASSWORD,
-    employee: READ_ONLY_DEMO ? demoPassword : process.env.SEED_EMPLOYEE_PASSWORD,
-    driver: READ_ONLY_DEMO ? demoPassword : process.env.SEED_DRIVER_PASSWORD
-  };
+  const roles = ['ceo', 'manager', 'employee', 'driver'];
+  const seedPasswords = READ_ONLY_DEMO
+    ? Object.fromEntries(roles.map(role => [role, crypto.randomBytes(32).toString('hex')]))
+    : { ceo: process.env.SEED_CEO_PASSWORD, manager: process.env.SEED_MANAGER_PASSWORD,
+      employee: process.env.SEED_EMPLOYEE_PASSWORD, driver: process.env.SEED_DRIVER_PASSWORD };
   const missing = Object.entries(seedPasswords).filter(([, value]) => !value).map(([role]) => `SEED_${role.toUpperCase()}_PASSWORD`);
   if (missing.length) throw new Error(`Set initial account passwords before first startup: ${missing.join(', ')}`);
   const u = (username, role, name) => ({ id: uid(), username, pass: hash(seedPasswords[username]), role, name });
@@ -59,13 +59,12 @@ db.quotes = db.quotes || [];
 db.audit = db.audit || [];
 db.emailLog = db.emailLog || [];
 const app = express(), sessions = new Map();
+const enforceReadOnly = createReadOnlyGate(READ_ONLY_DEMO);
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
-
-app.get('/api/demo-info', (q, s) => s.json({ readOnlyDemo: READ_ONLY_DEMO,
-  usernames: READ_ONLY_DEMO ? ['ceo', 'manager', 'employee', 'driver'] : undefined,
-  password: READ_ONLY_DEMO ? (process.env.DEMO_PASSWORD || 'easybuy-demo') : undefined }));
+registerDemoAccess(app, { db, sessions, readOnlyDemo: READ_ONLY_DEMO, token: () => crypto.randomBytes(24).toString('hex') });
 app.post('/api/login', (q, s) => {
+  if (READ_ONLY_DEMO) return s.status(403).json({ error: 'Use the password-free read-only demo access.' });
   const x = db.users.find(v => v.username === q.body.username && v.pass === hash(q.body.password || ''));
   if (!x) return s.status(401).json({ error: 'Wrong username or password' });
   const t = crypto.randomBytes(24).toString('hex'); sessions.set(t, x.id);
@@ -74,8 +73,7 @@ app.post('/api/login', (q, s) => {
 app.use('/api', (q, s, n) => {
   const x = db.users.find(v => v.id === sessions.get(q.headers.authorization));
   if (!x) return s.status(401).json({ error: 'Login required' });
-  if (READ_ONLY_DEMO && !['GET', 'HEAD', 'OPTIONS'].includes(q.method)) return s.status(403).json({ error: 'This public demo is read-only.' });
-  q.user = x; n();
+  q.user = x; enforceReadOnly(q, s, n);
 });
 app.use('/api', (q, s, n) => { // audit trail: every successful change is logged (no request bodies, so no passwords)
   if (q.method === 'POST') s.on('finish', () => { if (s.statusCode < 400) { db.audit.push({ at: new Date().toISOString(), by: q.user.name, role: q.user.role, action: q.path }); if (db.audit.length > 2000) db.audit.shift(); save(); } });
