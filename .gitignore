@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/db.json
+data/db.json.tmp
+data/db.before-demo-*.json
+data/backups/
+npm-debug.log*
+.DS_Store
+Thumbs.db

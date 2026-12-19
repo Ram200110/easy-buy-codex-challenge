@@ -1,0 +1,1 @@
+{"name":"company-ops","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js","demo:add":"node scripts/add-demo-records.js","test":"node --test"},"dependencies":{"express":"^4.19.2","nodemailer":"^10.6.7","pdfkit":"^0.15.0"}}
